@@ -42,30 +42,11 @@ Kiểm tra nhanh:
 ```powershell
 .\build\main.exe
 ```
-<<<<<<< HEAD
 
-Sau khi thay đổi mã nguồn, biên dịch lại bằng `cmake --build build-mingw`. Nếu đổi trình biên dịch hoặc generator, hãy cấu hình vào một thư mục build mới vì CMake lưu lựa chọn đó trong cache.
+Sau khi thay đổi mã nguồn, biên dịch lại bằng `cmake --build build`. Nếu đổi trình biên dịch hoặc generator, hãy cấu hình vào một thư mục build mới vì CMake lưu lựa chọn đó trong cache.
 
 ## Thanh vien nhom
 
 - Nghiem Hanh (NghiemHanh061105)
-=======
- 
-Bài tích vô hướng:
- 
-```powershell
-mkdir results -ErrorAction SilentlyContinue
-.\build\dot_product.exe <n> <threads> [repeats=5] [csv_path]
-```
- 
-Ví dụ, chạy nhiều số luồng và ghi kết quả ra CSV:
- 
-```powershell
-foreach ($t in 1,2,4,8) { .\build\dot_product.exe 10000000 $t 5 results\dot_product.csv }
-```
- 
-Bài tìm kiếm mẫu: *sẽ bổ sung khi hoàn thành.*
- 
-Nếu chạy `.exe` báo thiếu `libgomp-1.dll`, thêm `C:\msys64\ucrt64\bin` vào `PATH`.
- 
->>>>>>> ba710f6 (Cập nhật cách build)
+- Khanh Van 
+- Thai Son (S0n1419)
