@@ -53,3 +53,7 @@ if(BUILD_TESTING)
   target_link_libraries(test_budget PRIVATE psearch_data)
   add_test(NAME data.budget COMMAND test_budget)
 endif()
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
