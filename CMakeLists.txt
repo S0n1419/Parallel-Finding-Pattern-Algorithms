@@ -42,7 +42,10 @@ endif()
 add_library(psearch_data INTERFACE)
 target_include_directories(psearch_data INTERFACE include "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(psearch_data INTERFACE Threads::Threads)
-add_library(psearch_core STATIC source/patterns.cpp)
+add_library(psearch_core STATIC
+    source/patterns.cpp
+    source/io/geometry.cpp
+)
 target_link_libraries(psearch_core PUBLIC psearch_data)
 
 add_library(psearch_session_seq STATIC source/cli.cpp)
