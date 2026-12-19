@@ -16,3 +16,6 @@ endif()
 get_property(ps_tests DIRECTORY PROPERTY TESTS)
 set_tests_properties(${ps_tests} PROPERTIES ENVIRONMENT
   "OMP_THREAD_LIMIT=4;OMP_WAIT_POLICY=PASSIVE;PYTHONUTF8=1;PYTHONDONTWRITEBYTECODE=1;MPLBACKEND=Agg")
+add_executable(test_io test_io.cpp)
+target_link_libraries(test_io PRIVATE psearch_core)
+add_test(NAME seq.io COMMAND test_io)
