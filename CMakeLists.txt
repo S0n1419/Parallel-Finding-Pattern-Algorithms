@@ -42,6 +42,16 @@ endif()
 add_library(psearch_data INTERFACE)
 target_include_directories(psearch_data INTERFACE include "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_link_libraries(psearch_data INTERFACE Threads::Threads)
+add_library(psearch_core STATIC
+    source/patterns.cpp
+    source/io/geometry.cpp
+    source/io/batch_reader.cpp
+)
+target_link_libraries(psearch_core PUBLIC psearch_data)
+
+add_library(psearch_session_seq STATIC source/cli.cpp)
+target_compile_definitions(psearch_session_seq PRIVATE PSEARCH_SEQ_ONLY)
+target_link_libraries(psearch_session_seq PUBLIC psearch_data psearch_core)
 
 if(PSEARCH_OPENMP)
   add_executable(main source/main.cpp)
