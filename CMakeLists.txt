@@ -62,6 +62,8 @@ add_library(psearch_core STATIC
   source/algo/rabin_karp.cpp
   source/algo/aho_corasick.cpp
   source/algo/factory.cpp
+  source/engine/seq.cpp
+  source/bench.cpp
 )
 target_link_libraries(psearch_core PUBLIC psearch_data)
 
