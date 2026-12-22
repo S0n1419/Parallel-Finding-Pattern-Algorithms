@@ -62,42 +62,12 @@ add_library(psearch_core STATIC
   source/algo/rabin_karp.cpp
   source/algo/aho_corasick.cpp
   source/algo/factory.cpp
-  source/engine/seq.cpp
-  source/bench.cpp
-  source/results/output_tx.cpp
-  source/results/match_writer.cpp
-  source/results/merge.cpp
-  source/results/report.cpp
 )
 target_link_libraries(psearch_core PUBLIC psearch_data)
 
-add_library(psearch_session_seq STATIC source/cli.cpp source/engine/session.cpp)
+add_library(psearch_session_seq STATIC source/cli.cpp)
 target_compile_definitions(psearch_session_seq PRIVATE PSEARCH_SEQ_ONLY)
 target_link_libraries(psearch_session_seq PUBLIC psearch_core)
-if(PSEARCH_OPENMP)
-  add_library(psearch_openmp STATIC source/engine/omp.cpp)
-  target_link_libraries(psearch_openmp PRIVATE OpenMP::OpenMP_CXX psearch_data)
-  add_library(psearch_session STATIC source/cli.cpp source/engine/session.cpp)
-  target_link_libraries(psearch_session PUBLIC psearch_core PRIVATE psearch_openmp)
-  add_executable(psearch-seq source/pattern_search.cpp)
-  target_link_libraries(psearch-seq PRIVATE psearch_session_seq)
-  install(TARGETS psearch-seq RUNTIME DESTINATION bin)
-  set(PS_SEQ_TARGET psearch-seq)
-else()
-  add_library(psearch_session ALIAS psearch_session_seq)
-  set(PS_SEQ_TARGET psearch)
-endif()
-add_executable(psearch source/pattern_search.cpp)
-target_link_libraries(psearch PRIVATE psearch_session)
-install(TARGETS psearch RUNTIME DESTINATION bin)
-
-if(WIN32 AND MINGW)
-  enable_language(RC)
-  target_sources(psearch PRIVATE source/utf8.rc)
-  if(TARGET psearch-seq)
-    target_sources(psearch-seq PRIVATE source/utf8.rc)
-  endif()
-endif()
 
 if(BUILD_TESTING)
   add_subdirectory(tests)

@@ -22,7 +22,10 @@ void radix_order(const PatternSet& ps, Vec<u32>& order, BudgetResource& mem) {
     Vec<u32> cursor(257, 0, &mem);
     tasks.push_back({0, ps.U(), 0});
     while (!tasks.empty()) {
-        auto [lo, hi, depth] = tasks.back();
+        const auto task = tasks.back();
+        const u32 lo = task.lo;
+        const u32 hi = task.hi;
+        u32 depth = task.depth;
         tasks.pop_back();
         const auto digit = [&](u32 uid) -> u32 {
             return ps.len[uid] == depth ? 0u : 1u + static_cast<u8>(ps.unique[uid][depth]);
