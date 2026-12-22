@@ -64,6 +64,8 @@ add_library(psearch_core STATIC
   source/algo/factory.cpp
   source/engine/seq.cpp
   source/bench.cpp
+  source/results/output_tx.cpp
+  source/results/match_writer.cpp
 )
 target_link_libraries(psearch_core PUBLIC psearch_data)
 
