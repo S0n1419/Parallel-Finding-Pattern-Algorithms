@@ -71,9 +71,14 @@ add_library(psearch_core STATIC
 )
 target_link_libraries(psearch_core PUBLIC psearch_data)
 
-add_library(psearch_session_seq STATIC source/cli.cpp)
+add_library(psearch_session_seq STATIC
+  source/cli.cpp
+  source/engine/session.cpp
+)
 target_compile_definitions(psearch_session_seq PRIVATE PSEARCH_SEQ_ONLY)
 target_link_libraries(psearch_session_seq PUBLIC psearch_core)
+add_executable(psearch-seq source/pattern_search.cpp)
+target_link_libraries(psearch-seq PRIVATE psearch_session_seq)
 
 if(BUILD_TESTING)
   add_subdirectory(tests)
