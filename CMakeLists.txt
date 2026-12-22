@@ -66,6 +66,8 @@ add_library(psearch_core STATIC
   source/bench.cpp
   source/results/output_tx.cpp
   source/results/match_writer.cpp
+  source/results/merge.cpp
+  source/results/report.cpp
 )
 target_link_libraries(psearch_core PUBLIC psearch_data)
 
