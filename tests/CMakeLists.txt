@@ -20,7 +20,6 @@ foreach(case io clock output retry)
 endforeach()
 ps_test(test_input psearch_session_seq)
 add_test(NAME cli.patterns.pmr COMMAND test_input)
-
 if(PSEARCH_OPENMP)
   ps_test(test_data psearch_data)
   target_link_libraries(test_data PRIVATE OpenMP::OpenMP_CXX)
