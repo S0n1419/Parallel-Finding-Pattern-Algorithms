@@ -47,6 +47,17 @@ if(Python3_Interpreter_FOUND)
   foreach(case controls sources modes edges random memory files disk_failure race)
     ps_python_test(e2e.${case} test_end_to_end.py Test.test_${case})
   endforeach()
+  ps_python_test(scripts.statistics test_scripts.py Test.test_stats Test.test_filter Test.test_checker)
+  ps_python_test(scripts.rejections test_scripts.py Test.test_rejections)
+  execute_process(COMMAND "${Python3_EXECUTABLE}" -c
+    "import importlib.util as u, sys; sys.exit(0 if u.find_spec('pandas') and u.find_spec('matplotlib') else 1)"
+    RESULT_VARIABLE plot_requirements)
+  if(plot_requirements EQUAL 0)
+    ps_python_test(scripts.pipeline test_scripts.py Test.test_pipeline)
+    set_tests_properties(scripts.pipeline PROPERTIES RUN_SERIAL TRUE)
+  else()
+    message(STATUS "Install requirements.txt and reconfigure for the end-to-end plotting test.")
+  endif()
   if(PSEARCH_LARGE_TESTS)
     add_test(NAME large.4GiB COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/test_large.py"
              $<TARGET_FILE:${PS_SEQ_TARGET}>)

@@ -1,0 +1,3 @@
+# Chỉ cần cho scripts/plot.py; executable C++ không cần Python.
+pandas>=2.0,<4
+matplotlib>=3.7,<4
