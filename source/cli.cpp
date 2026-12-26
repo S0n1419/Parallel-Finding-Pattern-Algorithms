@@ -34,13 +34,22 @@ constexpr Option options[] = {
 // luôn là mẫu, kể cả khi giá trị đó bắt đầu bằng dấu gạch ngang.
 template<class F>
 void walk(int argc, char** argv, F&& visit) {
+    std::array<bool, std::size(options)> seen{};
     for (int i = 1; i < argc; ++i) {
-        const SV arg(argv[i]);
+        const SV token(argv[i]);
+        const auto eq = token.find('=');
+        const SV arg = token.substr(0, eq);
         const auto it = std::find_if(std::begin(options), std::end(options),
                                      [arg](const Option& o) { return o.name == arg; });
         if (it == std::end(options)) invalid(arg, "unknown option");
+        const auto index = static_cast<std::size_t>(it - std::begin(options));
+        if (seen[index] && it->flag != Flag::Pattern) invalid(arg, "option may not be repeated");
+        seen[index] = true;
         SV value;
-        if (it->takes_value) {
+        if (eq != SV::npos) {
+            if (!it->takes_value) invalid(arg, "this option does not take a value");
+            value = token.substr(eq + 1);
+        } else if (it->takes_value) {
             if (i == argc - 1) invalid(arg, "missing value");
             value = argv[++i];
         }
@@ -181,9 +190,10 @@ void print_version() {
               << "compiler: " << build::compiler << '\n'
               << "flags: " << build::flags << '\n'
 #ifdef PSEARCH_SEQ_ONLY
-              << "mode: seq-only\n"
-#endif
+              << "mode: seq-only\n";
+#else
               << "OpenMP build info: " << build::openmp << '\n';
+#endif
 }
 
 } // namespace psearch::cli

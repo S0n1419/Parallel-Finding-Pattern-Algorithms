@@ -46,7 +46,7 @@ const char* pattern_error(SV s) noexcept {
 }
 
 [[noreturn]] void line_error(u64 line, const char* reason) {
-    throw UsageError("--pattern-file line " + std::to_string(line) + ": " + reason);
+    throw UsageError("--pattern-file:" + std::to_string(line) + ": " + reason);
 }
 
 // Đọc nhị phân để phân biệt CRLF với CR đứng riêng, kể cả dòng cuối.
@@ -78,7 +78,7 @@ void read_pattern_file(const Text& path, Vec<Text>& input) {
             static_cast<u8>(line[0]) == 0xef && static_cast<u8>(line[1]) == 0xbb &&
             static_cast<u8>(line[2]) == 0xbf) line.erase(0, 3);
         validate_pattern(SV(line.data(), line.size()), number);
-        if (input.size() >= max_patterns) line_error(number, "too many patterns");
+        if (input.size() >= max_patterns) line_error(number, "too many patterns (maximum 10000)");
         input.emplace_back(line.data(), line.size());
         line.clear();
         ++number;
