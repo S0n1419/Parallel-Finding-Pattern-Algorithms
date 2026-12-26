@@ -29,7 +29,12 @@ void compare(Algo algo, const std::vector<std::string>& words, const std::string
             std::vector<oracle::Row> actual;
             std::vector<u64> counts(words.size());
             for (u64 i = 0; i < plan.K; ++i) {
-                const auto [start, owned, scan] = io::chunk_geometry(plan, i);
+                const auto geometry = io::compute_chunk_geometry_at(
+                    data.size(), i, chunk, ps.max_len);
+
+                const u64 start = geometry.owner_begin;
+                const u64 owned = geometry.owner_size();
+                const u64 scan = geometry.read_size();
                 ChunkView view{reinterpret_cast<const u8*>(data.data()) + start, owned, scan,
                                bias + start};
                 ChunkResult part(mem, ps.U(), mode);

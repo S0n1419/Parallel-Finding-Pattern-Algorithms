@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bin binary
+*.png binary
+*.pdf binary
+# Fixture có BOM, CRLF và LF trộn lẫn. Tuyệt đối không chuẩn hóa kết dòng.
+examples/patterns.txt -text
+examples/expected.csv text eol=lf
