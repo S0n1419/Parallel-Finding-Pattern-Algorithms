@@ -20,3 +20,7 @@ data/synthetic/*
 # VS Code: bỏ cấu hình cá nhân, giữ danh sách tiện ích gợi ý
 .vscode/*
 !.vscode/extensions.json
+__pycache__/
+*.pyc
+/results/
+/results-*/
