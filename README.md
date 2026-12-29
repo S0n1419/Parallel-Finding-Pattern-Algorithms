@@ -1,10 +1,3 @@
-**Các lệnh build**
-
-Phần đầu ghi môi trường nhóm, main kiểm tra `OpenMP`. Phần tìm kiếm xây toàn bộ target rồi gọi CTest. --chunk-size 3 buộc mẫu ab cuối đi qua biên. --batch-chunks 1 buộc reader phải giữ byte nhìn trước. fc.exe /b kiểm cả thứ tự, cú pháp và kết dòng. Chạy lại cần thư mục kết quả mới vì `OutputTransaction` từ chối ghi đè.
-
-**Mã đầy đủ của tệp**
-
-````markdown
 # Parallel Finding Pattern Algorithms
 
 Đồ án Lập trình tính toán song song: tích vô hướng (bài chung) và tìm kiếm mẫu trong văn bản lớn (Chủ đề 7). C++17, OpenMP, CMake.
@@ -69,7 +62,3 @@ ctest --test-dir build-search --output-on-failure
 .\build-search\psearch.exe --input examples/input.bin -p A --pattern-file examples/patterns.txt --ignore-case --chunk-size 3 --batch-chunks 1 --mode omp --threads 2 --output build-search/demo
 fc.exe /b examples\expected.csv build-search\demo\matches.csv
 ~~~
-
-Mỗi ID có hai kết quả, tại byte 0 và 2. Dùng psearch-seq.exe với --mode seq và bỏ --threads để đo tuần tự.
-
-Xem [kiến trúc và cách đo](docs/SEARCH.md).
